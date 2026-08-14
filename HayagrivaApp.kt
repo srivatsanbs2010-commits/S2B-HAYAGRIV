@@ -1,11 +1,6 @@
 package com.s2b.hayagriva.ui
 
 import androidx.compose.foundation.layout.*
-import androidx.compose.foundation.Image
-import androidx.compose.foundation.graphics.graphicsLayer
-import androidx.compose.ui.res.painterResource
-import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.animation.core.*
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.*
 import androidx.compose.material3.*
@@ -161,63 +156,22 @@ private fun SettingRow(title: String, value: String) {
 
 @Composable
 private fun AiCore(state: String) {
-    val isThinking = state == "THINKING"
-    var rotation by remember { mutableFloatStateOf(0f) }
-    var tilt by remember { mutableFloatStateOf(0f) }
-
-    LaunchedEffect(isThinking) {
-        if (isThinking) {
-            val infinite = AnimationState(0f)
-            while (true) {
-                rotation = (rotation + 1.2f) % 360f
-                tilt = 8f * kotlin.math.sin(Math.toRadians(rotation.toDouble())).toFloat()
-                kotlinx.coroutines.delay(16L)
-            }
-        } else {
-            rotation = 0f
-            tilt = 0f
-        }
-    }
-
-    Box(
-        modifier = Modifier.size(230.dp),
-        contentAlignment = Alignment.Center
+    Surface(
+        modifier = Modifier.size(190.dp),
+        shape = MaterialTheme.shapes.extraLarge,
+        color = Color(0xFF11131B),
+        tonalElevation = 8.dp
     ) {
-        if (isThinking) {
-            Image(
-                painter = painterResource(com.s2b.hayagriva.R.drawable.hayagriva_thinking_hud),
-                contentDescription = "Hayagriva thinking interface",
-                modifier = Modifier
-                    .fillMaxSize()
-                    .graphicsLayer {
-                        rotationY = rotation
-                        rotationX = tilt
-                        cameraDistance = 18f * density
-                    }
+        Box(contentAlignment = Alignment.Center) {
+            Icon(
+                Icons.Default.AutoAwesome,
+                contentDescription = null,
+                tint = Color(0xFFD8B36A),
+                modifier = Modifier.size(72.dp)
             )
-        } else {
-            Surface(
-                modifier = Modifier.size(190.dp),
-                shape = MaterialTheme.shapes.extraLarge,
-                color = Color(0xFF11131B),
-                tonalElevation = 8.dp
-            ) {
-                Box(contentAlignment = Alignment.Center) {
-                    Icon(
-                        Icons.Default.AutoAwesome,
-                        contentDescription = null,
-                        tint = Color(0xFFD8B36A),
-                        modifier = Modifier.size(72.dp)
-                    )
-                    Column(
-                        horizontalAlignment = Alignment.CenterHorizontally,
-                        modifier = Modifier.padding(top = 95.dp)
-                    ) {
-                        Text(state, color = Color.White, fontWeight = FontWeight.Bold)
-                    }
-                }
+            Column(horizontalAlignment = Alignment.CenterHorizontally, modifier = Modifier.padding(top = 95.dp)) {
+                Text(state, color = Color.White, fontWeight = FontWeight.Bold)
             }
         }
     }
 }
-

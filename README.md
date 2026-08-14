@@ -37,10 +37,3 @@ app/build/outputs/apk/debug/app-debug.apk
 ## Important
 API keys should not be hard-coded into the APK. Put model/provider credentials behind a secure backend.
 Some features (background microphone, SMS/calls, accessibility automation, etc.) are restricted by Android and require explicit user consent and platform-compliant implementation.
-
-
-## V1.1 Thinking HUD
-- Added the supplied S2B Hayagriv HUD image as `hayagriva_thinking_hud.png`.
-- When Hayagriva enters THINKING state, the HUD is displayed with continuous 3D-style Y rotation and X-axis tilt.
-- The thinking state is held for 2.5 seconds in the current demo so the animation is visible.
-- The supplied image remains a static texture; the 3D effect is created in Jetpack Compose using `graphicsLayer`.
